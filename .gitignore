@@ -1,0 +1,25 @@
+.DS_Store
+.idea/
+# .env
+# .env.prod
+# .env.staging
+build
+
+node_modules
+
+**/*.png
+**/*.jpeg
+**/*.wav
+**/*.mp3
+**/*.mp4
+**/*.oga
+**/*.ogg
+**/*.jpg
+**/*.zip
+**/*.log
+
+dist
+backup
+
+user.json
+task.json

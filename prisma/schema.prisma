@@ -1,0 +1,127 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("PG_DATABASE_CONNECTION_STRING")
+}
+
+model buyers {
+  id       Int     @id @default(autoincrement())
+  chat_id  String? @db.VarChar(255)
+  username String? @db.VarChar(255)
+}
+
+model fl_admins {
+  id       Int     @id @default(autoincrement())
+  chat_id  String? @db.VarChar(255)
+  username String? @db.VarChar(255)
+}
+
+model flashes {
+  id         Int     @id @default(autoincrement())
+  flash_id   String
+  title      String?  @db.VarChar(255)
+  descr      String?  @db.VarChar(1024)
+  imgs       String?
+  winmov     String?
+  ticknum    Int?
+  buylimit   Int?
+  estprice   Decimal? @db.Decimal(255, 2)
+  type  String?
+  draw_param   Int?
+  flash_color  String?
+  winner_num   Int?
+  winner_prize  String?
+  winner_tickets  String?
+  paymethod  String?
+  startdate  Int?
+  enddate    Int?
+  openstatus String?
+  username   String?
+}
+
+model fl_ticket_histories {
+  id         Int     @id @default(autoincrement())
+  flash_id   String
+  ticket_id  String
+  sold_to    BigInt
+  status     String  @default("active")
+  hash       String? @db.VarChar(255)
+  type       String? @db.VarChar(255)
+  amount     Float?
+  timestamp  BigInt
+}
+
+model system {
+  id          Int    @id @default(autoincrement())
+  totalClicks BigInt @default(0)
+  admins      String
+}
+
+model tasks {
+  id             Int     @id @default(autoincrement())
+  task_id        String
+  category       String
+  title          String?
+  image          String
+  reward_type    String
+  reward_value   String
+  redirect_link  String?
+  start_date     Int?
+  end_date       Int?
+  status         String
+  created_at      Int
+}
+
+model transactions {
+  id               Int     @id @default(autoincrement())
+  transaction_hash String? @db.VarChar(255)
+}
+
+model users {
+  id                        Int     @id @default(autoincrement())
+  tgId                      BigInt  @unique(map: "users_tgid_key")
+  level                     Int     @default(1)
+  discount                  Int     @default(5)
+  freeticket                Int     @default(0)
+  gold                      Int     @default(0)
+  wpts                      Int     @default(0)
+  ticketcount               Int     @default(0)
+  usdt                      Float   @default(0) @db.Real
+  energyLeft                Int
+  dailyEnergy               Int
+  rechargingEnergyPerSecond Int     @default(1)
+  lastRestoreEnergyTime     BigInt
+  invitedTgId               BigInt?
+  completedTasks            String
+  boosts                    String
+  registerTime              BigInt
+  lastActivityTime          BigInt
+  language                  String
+  wallet                    String?
+  goldPerClick              Int     @default(1)
+  autoclickEndTime          BigInt?
+  username                  String? @db.VarChar(128)
+  type                      String? @db.VarChar(128)
+  lastAutoclickTimeSec      BigInt?
+
+  @@index([invitedTgId], map: "users_invitedtgid_idx")
+}
+
+model user_gameinfos {
+  id                        Int     @id @default(autoincrement())
+  tgId                      BigInt  @unique(map: "game_tgid_key")
+  dash_level                Int     @default(0)  
+}
+
+model task_histories {
+  id                        Int     @id @default(autoincrement())
+  tg_id                     BigInt
+  task_type                 String
+  task_id                   Int
+  task_status               String
+  created_at                Int
+}

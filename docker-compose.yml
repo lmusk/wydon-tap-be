@@ -1,0 +1,27 @@
+services:
+    wydon-db-local:
+        image: postgres:16.1
+        environment:
+            POSTGRES_USER: doadmin
+            POSTGRES_PASSWORD: wydon
+            POSTGRES_DB: wydon
+        ports:
+            - 5432:5432
+    wydon-cache-local:
+        image: redis:7.4
+        ports:
+            - 6379:6379
+    wydon-db-admin:
+        image: dpage/pgadmin4:latest
+        environment:
+            PGADMIN_DEFAULT_EMAIL: admin@wydon.io
+            PGADMIN_DEFAULT_PASSWORD: wydon
+        ports:
+            - 8081:80
+    nginx:
+        image: nginx:latest
+        container_name: nginx
+        ports:
+            - '8080:80' # Expose Nginx on port 8080
+        volumes:
+            - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
